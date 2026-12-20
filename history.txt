@@ -544,8 +544,24 @@
 |            | 8,  8,  9,  9,                        | -- 100sb constant(0.2)       |                                              |                                                |
 |            | 10, 10, 11, 11,                       | -- 700sb linear(0.2, 0.4)    | Elo   : 9.06 +- 5.09 (95%)                   |                                                |
 |            | 12, 12, 13, 13,                       | stage 2:                     | SPRT  : 40.0+0.40s Threads=1 Hash=128MB      |                                                |
-|            | 12, 12, 13, 13,                       | - data: 33-40 (8.9b)         | LLR   : 2.91 (-2.25, 2.89) [0.00, 5.00]      |                                                |
+|            | 12, 12, 13, 13,                       | - data: 33-42 (8.9b)         | LLR   : 2.91 (-2.25, 2.89) [0.00, 5.00]      |                                                |
 |            | 14, 14, 15, 15,                       | - sb: 200                    | Games : N: 4524 W: 1181 L: 1063 D: 2280      |                                                |
 |            | 14, 14, 15, 15,                       | - lr: linear(1e-5, 1e-7)     | Penta : [4, 498, 1139, 618, 3]               |                                                |
 |            |                                       | - wdl: k(1.0)                | https://eduardomarinho.dev/test/1075/        |                                                |
+|------------+---------------------------------------+------------------------------+----------------------------------------------+------------------------------------------------|
+| dfrc1      | (768x16hm->1280pw)x2->(16x2->32->1)x8 | random fen skipping: 0.5     | DFRC:                                        | add ~2 billion 5ksn DFRC positions and 1.4     |
+| (unmerged) | activ: crelu+csrelu->screlu->crelu    | stage 1:                     | Elo   : 98.52 +- 21.16                       | billion 12ksn positions from minke44           |
+|            | quant: [255, 128, 64]                 | - data: 12-44+dfrc_v0 (26.6) | SPRT  : N=25000 Threads=1 Hash=8MB           |                                                |
+|            | buckets:                              | - sb: 800                    | LLR   : 2.96 (-2.94, 2.94) [0.00, 5.00]      | This network will not be merged to main, it's  |
+|            | 0,  1,  2,  3,                        | - lr: linear (1e-3, 1e-6)    | Games : N: 630 W: 311 L: 137 D: 182          | purpose is to improve DFRC data quality        |
+|            | 4,  5,  6,  7,                        | - wdl:                       | Penta : [8, 35, 112, 95, 65]                 | through datagen iterations. This is the first  |
+|            | 8,  8,  9,  9,                        | -- 100sb constant(0.2)       | (not done with OpenBench)                    | DFRC data iteration (dfrc_v0), from now on,    |
+|            | 10, 10, 11, 11,                       | -- 700sb linear(0.2, 0.4)    |                                              | dataset dfrc_vN will be generated with the     |
+|            | 12, 12, 13, 13,                       | stage 2:                     | Standard:                                    | net dfrcN.                                     |
+|            | 12, 12, 13, 13,                       | - data: 33-44+dfrc_v1 (12.3) | Elo   : 0.68 +- 3.23                         |                                                |
+|            | 14, 14, 15, 15,                       | - sb: 200                    | SPRT  : N=25000 Threads=1 Hash=8MB           | dfrcN named nets doesn't follow the main net   |
+|            | 14, 14, 15, 15,                       | - lr: linear(1e-5, 1e-7)     | LLR   : -1.30 (-2.94, 2.94) [0.00, 5.00]     | lineage, this lineage will cease to exist when |
+|            |                                       | - wdl: k(1.0)                | Games : N: 20908 W: 6542 L: 6501 D: 7865     | the main net plays decent DFRC games, as it    |
+|            |                                       |                              | Penta : [592, 2469, 4342, 2408, 643]         | will be able to generate DFRC data by itself   |
+|            |                                       |                              | (not done with OpenBench)                    |                                                |
 |------------+---------------------------------------+------------------------------+----------------------------------------------+------------------------------------------------|
