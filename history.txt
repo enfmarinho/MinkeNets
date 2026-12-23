@@ -565,7 +565,7 @@
 |            |                                       |                              | Penta : [592, 2469, 4342, 2408, 643]         | will be able to generate DFRC data by itself   |
 |            |                                       |                              | (not done with OpenBench)                    |                                                |
 |------------+---------------------------------------+------------------------------+----------------------------------------------+------------------------------------------------|
-| minke45    | ((768x16+60144)hm->512pw)x2->         | random fen skipping: 0.5     | Elo   : 63.77 +- 17.17                       | Add Threat Inputs and ~2.3 billion positions   |
+| minke45    | ((768x16+60144)hm->512pw)x2->         | random fen skipping: 0.5     | Elo   : 63.77 +- 17.17                       | add Threat Inputs and ~2.3 billion positions   |
 |            | ->(32x2->32->1)x8                     | stage 1:                     | SPRT  : N=25000 Threads=1 Hash=8MB           | from minke42 and minke44                       |
 |            |                                       | - data: 12-44 (25.4b)        | LLR   : 2.95 (-2.94, 2.94) [0.00, 5.00]      |                                                |
 |            | activ: crelu+csrelu->screlu->crelu    | - sb: 800                    | Games : N: 876 W: 364 L: 205 D: 307          | Note: STC test is unfinished                   |
@@ -584,4 +584,24 @@
 |            |                                       |                              | Games : N: 11350 W: 2847 L: 2707 D: 5796     |                                                |
 |            |                                       |                              | Penta : [11, 1268, 2986, 1390, 20]           |                                                |
 |            |                                       |                              | https://eduardomarinho.dev/test/1210/        |                                                |
+|------------+---------------------------------------+------------------------------+----------------------------------------------+------------------------------------------------|
+| minke46    | ((768x16+59808ti+4560pp)hm->512pw)x2  | random fen skipping: 0.5     | Elo   : 17.66 +- 8.25                        | add Pawn-Pair Inputs                           |
+|            | ->(32x2->32->1)x8                     | stage 1:                     | SPRT  : N=25000 Threads=1 Hash=8MB           |                                                |
+|            |                                       | - data: 12-44 (25.4b)        | LLR   : 2.96 (-2.94, 2.94) [0.00, 5.00]      | Note: LTC test is unfinished                   |
+|            | activ: crelu+csrelu->screlu->crelu    | - sb: 800                    | Games : N: 2914 W: 949 L: 801 D: 1164        |                                                |
+|            | quant: [255, 128, 64]                 | - lr: linear (1e-3, 1e-6)    | Penta : [49, 313, 629, 373, 93]              |                                                |
+|            | buckets:                              | - wdl:                       |                                              |                                                |
+|            | 0,  1,  2,  3,                        | -- 100sb constant(0.2)       | Elo   : 5.03 +- 3.60 (95%)                   |                                                |
+|            | 4,  5,  6,  7,                        | -- 700sb linear(0.2, 0.4)    | SPRT  : 8.0+0.08s Threads=1 Hash=16MB        |                                                |
+|            | 8,  8,  9,  9,                        | stage 2:                     | LLR   : 2.95 (-2.25, 2.89) [0.00, 5.00]      |                                                |
+|            | 10, 10, 11, 11,                       | - data: 33-42 (11b)          | Games : N: 10504 W: 2786 L: 2634 D: 5084     |                                                |
+|            | 12, 12, 13, 13,                       | - sb: 200                    | Penta : [63, 1205, 2571, 1343, 70]           |                                                |
+|            | 12, 12, 13, 13,                       | - lr: linear(1e-5, 1e-7)     | https://eduardomarinho.dev/test/1218/        |                                                |
+|            | 14, 14, 15, 15,                       | - wdl: k(1.0)                |                                              |                                                |
+|            | 14, 14, 15, 15,                       |                              | Elo   : 4.98 +- 5.40 (95%)                   |                                                |
+|            |                                       |                              | SPRT  : 40.0+0.40s Threads=1 Hash=64MB       |                                                |
+|            |                                       |                              | LLR   : 1.21 (-2.25, 2.89) [0.00, 5.00]      |                                                |
+|            |                                       |                              | Games : N: 3770 W: 981 L: 927 D: 1862        |                                                |
+|            |                                       |                              | Penta : [4, 405, 1011, 463, 2]               |                                                |
+|            |                                       |                              | https://eduardomarinho.dev/test/1217/        |                                                |
 |------------+---------------------------------------+------------------------------+----------------------------------------------+------------------------------------------------|
